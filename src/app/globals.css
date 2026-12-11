@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* デザイン案A「整備記録簿」: 白地・墨・信号オレンジ・スチールブルー */
+:root {
+  --paper: #ffffff;
+  --ink: #16181b;
+  --mute: #5d6066;
+  --line: #d9dade;
+  --soft: #f4f4f2;
+  --orange: #ff5a1f;
+  --orange-ink: #c2410c;
+  --steel: #2d5b86;
+  --steel-soft: #e6eef6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121416;
+    --ink: #eceae6;
+    --mute: #a3a6ab;
+    --line: #34373c;
+    --soft: #1b1e21;
+    --orange-ink: #ff8a5c;
+    --steel: #7fb0dc;
+    --steel-soft: #1a2633;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-orange: var(--orange);
+  --color-orange-ink: var(--orange-ink);
+  --color-steel: var(--steel);
+  --color-steel-soft: var(--steel-soft);
+  --font-sans: var(--font-jp), "Hiragino Sans", sans-serif;
+  --font-display: var(--font-archivo), var(--font-jp), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 120px;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 80px;
+  }
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.8;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+/* 作業票の罫線 */
+.ticket {
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+/* 状態のスタンプ */
+.stamp {
+  display: inline-block;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: 0 8px;
+  font-weight: 900;
+  font-size: 13px;
+  line-height: 1.6;
+  transform: rotate(-3deg);
+  white-space: nowrap;
+}
+
+/* 目盛り（定規）の飾り罫 */
+.ruler {
+  height: 8px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 10px);
+  mask: linear-gradient(to bottom, #000 60%, transparent 60%);
+}
+
+.band {
+  padding-block: clamp(48px, 7vw, 96px);
+  padding-inline: max(5vw, 16px);
+}
+
+.wrap {
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

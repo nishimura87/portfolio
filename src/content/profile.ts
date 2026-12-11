@@ -1,0 +1,275 @@
+// サイトに載せる文章とデータはすべてここにまとめる。
+// 文言を直すときは、このファイルだけを編集すればよい。
+
+export type Status = "稼働中" | "開発中" | "試作" | "運用中" | "停止中" | "途中";
+
+export const profile = {
+  nameEn: "Kenya Nishimura",
+  role: "Webエンジニア",
+  tagline: "設計から運用まで、一人で作りきるエンジニアです。",
+  intro:
+    "Webアプリを中心に、iOSアプリや3Dまで、要件を聞くところからサーバーの運用まで担当しています。もう一つの仕事場はバイク屋。バイク部品のネット販売をしながら、在庫と売上を車体ごとに追える販売管理システムを自作し、運用中です。",
+  now: ["販売管理システム stokora", "整備記録アプリ Motocord", "バイク部品のネット販売"],
+  github: "https://github.com/nishimura87",
+  instagram: "https://www.instagram.com/want2moto/", // バイクの投稿
+  email: "nishimura.k87@gmail.com",
+};
+
+// ヒーローの「諸元表」。バイクのカタログの仕様表になぞらえた自己紹介
+export const specSheet: [string, string][] = [
+  ["型式", "Webエンジニア（フルスタック）"],
+  ["製造", "1995年・山口県"],
+  ["主な装備", "Next.js / TypeScript / Laravel / Swift"],
+  ["稼働場所", "バイク屋 ＋ Web開発の業務委託"],
+  ["前歴", "設備の電気設計（自動車業界）"],
+  ["資格", "整備士（2026年取得）"],
+  ["趣味", "バイク、キャンプ、ゲーム、バンド、飲み会"],
+];
+
+export const strengths = [
+  {
+    title: "設計から運用まで、一人でやりきる",
+    body: "要件の整理、ER図とデータ設計、実装、自動テストとデプロイ、サーバーの運用とバックアップまで。stokoraはその全部を一人で担当しています。",
+  },
+  {
+    title: "守りまで考えて作る",
+    body: "全テーブルに行レベルセキュリティ、二段階認証の必須化、秘密情報はリポジトリに入れない。小さなお店のシステムでも、守る設計から始めます。",
+  },
+  {
+    title: "現場で使うものを作る",
+    body: "バイク屋で「この部品はどの車体から出て、いくらで売れたか」を知りたくて販売管理を作りました。自分が使う人なので、使われないものは作りません。",
+  },
+  {
+    title: "Webから iOS、3D、インフラまで",
+    body: "Laravel と Next.js でWebを、Swift でiPhoneアプリを、Three.js で3Dを。必要になった技術はその都度身につけてきました。",
+  },
+];
+
+export type Step = { name: string; what: string; proof: string };
+
+export type Work = {
+  slug: string;
+  name: string;
+  kind: string;
+  status: Status;
+  symptom: string; // 作業票の「症状」= 解きたかった課題
+  summary: string;
+  stack: string[];
+  role: string;
+  image?: string;
+  link?: { label: string; href: string };
+  features: string[];
+  steps?: Step[];
+  notes?: string[];
+};
+
+export const works: Work[] = [
+  {
+    slug: "stokora",
+    name: "stokora",
+    kind: "販売管理システム",
+    status: "稼働中",
+    symptom: "どの部品が、どの車体から出て、いくらで売れたのかが、すぐに分からない",
+    summary:
+      "バイクの部品の在庫から販売までを、元の車体と結びつけて記録するシステムです。車体の仕入れ総額と、部品ごとの利益を自動で計算し、車体ごとの成績や月ごとの売上をグラフで見られます。",
+    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Recharts", "Tailwind CSS", "GitHub Actions", "Caddy"],
+    role: "要件定義・設計・実装・テスト・インフラ構築・運用（一人で担当）",
+    features: [
+      "部品の在庫を「在庫中 → 出品中 → 売却済み」で管理",
+      "解体した部品を元の車体と結びつけて登録",
+      "車体価格・税・手数料・送料から仕入れ総額を自動計算",
+      "販売価格・送料・手数料・原価から利益を自動計算",
+      "車体ごとの成績、月ごとの売上をグラフで表示し、CSVで書き出し",
+    ],
+    steps: [
+      { name: "要件", what: "現場で「見たい」ことを洗い出す", proof: "部品・車体・利益の結び方を整理" },
+      { name: "設計", what: "ER図とデータ設計", proof: "マイグレーション21本" },
+      { name: "実装", what: "Next.js + TypeScript + Supabase", proof: "コミット100件以上" },
+      { name: "品質", what: "lintと型チェックを毎回自動で", proof: "GitHub Actions" },
+      { name: "セキュリティ", what: "行レベルセキュリティ、二段階認証の必須化", proof: "元に戻すSQLも用意" },
+      { name: "リリース", what: "pushでビルドし、サーバーへ切り替え", proof: "リリースはコミットごとに保存" },
+      { name: "運用", what: "HTTPS、常駐、バックアップ", proof: "権限を絞った実行ユーザー" },
+    ],
+    notes: [
+      "社内で使うシステムのため、ソースコードと画面は公開していません。",
+      "セキュリティは、毎週AIに関連ニュースを集めさせ、自分の構成に関係するものだけ対応を決めています。",
+    ],
+  },
+  {
+    slug: "motocord",
+    name: "Motocord",
+    kind: "iPhoneアプリ",
+    status: "開発中",
+    symptom: "オイル交換や車検の時期を、気づいたら過ぎている",
+    summary:
+      "バイクの整備記録と、次の整備・書類の期限を管理するiPhoneアプリです。走行距離と期間のどちらか早いほうで次回の整備を計算し、期限が近づくと通知します。",
+    stack: ["Swift", "SwiftUI", "SwiftData", "WidgetKit", "App Intents", "XcodeGen"],
+    role: "仕様策定・データ設計・実装・テスト（一人で担当）",
+    features: [
+      "車両、走行距離、整備記録、給油記録と燃費の管理",
+      "標準の整備項目21個と、自分で作れる整備項目",
+      "距離と期間から次回の整備を計算し、「次回の整備」一覧に表示",
+      "車検・自賠責・任意保険・軽自動車税の期限と通知",
+      "ウィジェットと Siri・ショートカットから走行距離をすぐ入力",
+    ],
+    notes: ["仕様書とデータ設計書を先に書いてから実装しています。単体テスト30件。", "iCloud同期とApp Storeでの公開はこれからです。"],
+  },
+  {
+    slug: "tank-designer",
+    name: "Tank Designer",
+    kind: "3Dシミュレーター",
+    status: "試作",
+    symptom: "タンクの塗装を、塗る前に立体で確かめたい",
+    summary:
+      "バイクのタンクを3Dで表示し、ベースカラー、ストライプなどの模様、ロゴ、メタリックやクリアの質感を変えながら、仕上がりを確かめられるシミュレーターです。",
+    stack: ["Next.js", "React", "TypeScript", "Three.js", "React Three Fiber", "Zustand", "Tailwind CSS"],
+    role: "企画・実装（一人で担当）",
+    features: [
+      "カラーピッカーでベースカラーを変更",
+      "ストライプやフレームなどの模様、ロゴを配置",
+      "メタリック、粗さ、クリアコートの調整",
+      "昼・夜・室内の照明切り替えと、マウスでの回転・拡大",
+    ],
+  },
+  {
+    slug: "motopaddock",
+    name: "motopaddock",
+    kind: "バイク屋のWebサイト",
+    status: "停止中",
+    symptom: "お店の情報と営業日を、お客さんに正しく届けたい",
+    summary:
+      "バイク屋のWebサイトを、デザインからデプロイまで担当しました。営業日カレンダーと地図を表示し、お問い合わせは指定のアドレスへメールで届きます。管理画面からお問い合わせの確認とお知らせの更新ができます。店頭での営業を休止したため、現在サイトは停止しています。",
+    stack: ["Laravel", "PHP", "JavaScript", "Google Maps API", "Google Calendar API", "さくらのレンタルサーバ"],
+    role: "デザイン・実装・デプロイ・運用（一人で担当）",
+    image: "/works/motopaddock-home.jpg",
+    features: [
+      "Google カレンダーと連携した営業日の表示",
+      "Google マップでの所在地表示",
+      "お問い合わせフォームとメール通知",
+      "お知らせの作成・編集・削除ができる管理画面",
+      "スマートフォン対応",
+    ],
+  },
+];
+
+export const skills: { area: string; items: { name: string; where: string }[] }[] = [
+  {
+    area: "フロントエンド",
+    items: [
+      { name: "Next.js / React / TypeScript", where: "stokora、Tank Designer、このサイト" },
+      { name: "Vue / Nuxt", where: "実務、firebasepj" },
+      { name: "Tailwind CSS", where: "stokora、Tank Designer、このサイト" },
+      { name: "Three.js（React Three Fiber）", where: "Tank Designer" },
+    ],
+  },
+  {
+    area: "バックエンド・データベース",
+    items: [
+      { name: "Laravel / PHP", where: "実務、motopaddock、Marke" },
+      { name: "Supabase / PostgreSQL", where: "stokora（行レベルセキュリティ、二段階認証）" },
+      { name: "MySQL", where: "実務、Marke" },
+      { name: "Firebase", where: "firebasepj" },
+    ],
+  },
+  {
+    area: "モバイル",
+    items: [{ name: "Swift / SwiftUI / SwiftData", where: "Motocord（ウィジェット、Siri、通知、単体テスト）" }],
+  },
+  {
+    area: "インフラ・運用",
+    items: [
+      { name: "VPS / Caddy / systemd", where: "stokora の本番環境" },
+      { name: "GitHub Actions", where: "stokora の自動デプロイ、このサイト" },
+      { name: "AWS / Docker / Fly.io", where: "Marke、TimeSense" },
+    ],
+  },
+  {
+    area: "仕事の道具",
+    items: [
+      { name: "Claude Code（AI）", where: "開発、調べもの、店の売上集計の自動化" },
+      { name: "Git / GitHub / Jira / Slack", where: "実務" },
+      { name: "Figma", where: "Marke の画面設計" },
+    ],
+  },
+];
+
+export const garage = {
+  title: "もう一つの仕事場は、バイク屋です",
+  body: [
+    "家族で営むバイク屋で働いています。いまはバイク部品のネット販売が中心です。板金・塗装も手がけていて、なかでもカスタム塗装にはこだわっています。塗装の仕上がりを3Dで試せる Tank Designer も作りました。",
+    "バイクを整備する手と、コードを書く手は同じです。現場で「これが見たい」と思ったことが、そのまま次に作るものになります。",
+  ],
+  jobs: ["整備・点検", "板金・塗装", "車体の仕入れと解体", "部品の出品とネット販売", "在庫と売上の管理", "店のシステムづくり"],
+};
+
+export const person = [
+  {
+    title: "数字を見るまで、首を縦に振れない",
+    body: "「この型は絶対に売れる」と言われても、頭の中で小さな自分が腕を組んで「本当に？」と言い出します。勘を軽く見ているわけではなく、確かめたいだけ。販売管理システムを作った理由も、突き詰めるとこれです。",
+  },
+  {
+    title: "AIは、同僚として使う",
+    body: "Claude Code で秘書・リサーチ・開発の役割を分けた「仮想組織」を作り、タスクやメモを管理しています。店の月次売上の集計や、セキュリティ情報の収集もAIに任せ、判断は自分でします。",
+  },
+  {
+    title: "学ぶことを止めない",
+    body: "電気設計からスクールでWebに転身し、その後も Next.js、Supabase、Swift と、作りたいものに合わせて覚えてきました。2026年には整備士の資格も取りました。新しい技術の話題も、毎週追いかけています。",
+  },
+  {
+    title: "休みの日は",
+    body: "バイクに乗って、キャンプに行って、ゲームをしています。バンド活動もしていて、飲み会も好きです。",
+  },
+];
+
+// 人柄の節の写真
+export const pet = {
+  photo: "/about/dog.jpg",
+  alt: "ベッドの上でひっくり返って口を開けて眠るチワワ",
+  caption: "うちのメガチワワ。いつもひっくり返って、おおいびきです。",
+};
+
+export const career = [
+  { title: "高専", body: "制御情報工学を専攻" },
+  { title: "設備メーカー", body: "自動車業界向けの工作機械の電気設計を担当" },
+  { title: "スクール", body: "COACHTECHでWeb開発を基礎から学び、エンジニアに転身" },
+  { title: "フリーランス", body: "Webサイト・Webアプリの制作" },
+  { title: "自社開発企業", body: "運用・保守・設計・実装・ディレクションを担当" },
+  { title: "いま", body: "実家のバイク屋で働きながら、Web開発を業務委託で担当。2026年に整備士の資格を取得" },
+];
+
+
+// バイク歴。古い順に並べる。写真は public/bikes/ に置き、photo に "/bikes/ファイル名.jpg" を書く
+// 年齢で書けば、年は生まれ年から計算して表示する（誕生日の前後で1年ずれることがある）
+// sample: true の行は見本。開発中（npm run dev）だけ表示され、公開するビルドには出ない
+export const birthYear = 1995; // 2026年12月時点で31歳
+
+export type Bike = {
+  ageFrom: number; // 乗り始めた年齢
+  ageTo?: number; // 手放した年齢。いま乗っているなら書かない
+  maker: string;
+  model: string;
+  cc?: number;
+  current?: boolean; // いま乗っている
+  photo?: string;
+  memo: string;
+  sample?: boolean;
+};
+
+export const bikes: Bike[] = [
+  { ageFrom: 19, ageTo: 23, maker: "見本メーカー", model: "見本の車種A", cc: 250, memo: "ここに、そのバイクとの思い出や、いじったところを2〜3行で書きます。", sample: true },
+  { ageFrom: 23, ageTo: 27, maker: "見本メーカー", model: "見本の車種B", cc: 400, memo: "ツーリングで行った場所、キャンプの話、自分で整備したところなど。", sample: true },
+  { ageFrom: 27, maker: "見本メーカー", model: "見本の車種C", cc: 900, current: true, memo: "いま乗っているバイク。写真があると一番伝わります。", sample: true },
+];
+
+// 年齢から「2014 – 2018」「19〜23歳」の表示を作る
+export function bikePeriod(b: Bike) {
+  const from = birthYear + b.ageFrom;
+  const to = b.ageTo === undefined ? "" : String(birthYear + b.ageTo);
+  const ages = b.ageTo === undefined ? `${b.ageFrom}歳〜` : `${b.ageFrom}〜${b.ageTo}歳`;
+  return { years: `${from} – ${to}`.trim(), ages };
+}
+
+// 公開するバイク歴（開発中は見本も含める）
+export function visibleBikes() {
+  return process.env.NODE_ENV === "development" ? bikes : bikes.filter((b) => !b.sample);
+}
