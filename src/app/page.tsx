@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Avatar } from "@/components/Avatar";
 import { BikeArt } from "@/components/BikeArt";
 import { InstagramIcon } from "@/components/SocialIcons";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -26,9 +27,12 @@ export default function Home() {
           <div className="mt-8 grid items-center gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
             <BikeArt />
             <div className="ticket p-5">
-              <div className="flex items-center justify-between border-b border-line pb-2">
-                <p className="font-bold">諸元表</p>
-                <p className="font-display text-xs font-[800] text-mute">SPEC</p>
+              <div className="flex items-center gap-4 border-b border-line pb-3">
+                <Avatar size={76} />
+                <div className="flex-1">
+                  <p className="font-display text-xs font-[800] text-mute">SPEC</p>
+                  <p className="font-bold">諸元表</p>
+                </div>
               </div>
               <dl className="mt-1">
                 {specSheet.map(([k, v]) => (
