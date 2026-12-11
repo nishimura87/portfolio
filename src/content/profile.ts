@@ -17,7 +17,7 @@ export const profile = {
 
 // ヒーローの「諸元表」。バイクのカタログの仕様表になぞらえた自己紹介
 export const specSheet: [string, string][] = [
-  ["型式", "Webエンジニア（フルスタック）"],
+  ["型式", "整備士、Webエンジニア（フルスタック）"],
   ["製造", "1995年・山口県"],
   ["主な装備", "Next.js / TypeScript / Laravel / Swift"],
   ["稼働場所", "バイク屋 ＋ Web開発（自宅）"],
