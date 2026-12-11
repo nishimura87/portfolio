@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InstagramIcon } from "@/components/SocialIcons";
-import { bikePeriod, profile, visibleBikes } from "@/content/profile";
+import { bikePeriod, bikesNote, profile, visibleBikes } from "@/content/profile";
 import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = {
@@ -58,15 +58,12 @@ export default function BikesPage() {
                     aria-hidden
                     className={`absolute left-0 top-2 size-[18px] rounded-full border-4 md:left-[8em] ${b.current ? "border-orange bg-orange" : "border-ink bg-paper"}`}
                   />
-                  <p className="pt-0.5 md:pr-6">
-                    <span className="font-display block text-lg font-[800] leading-tight">{bikePeriod(b).years}</span>
-                    <span className="text-sm font-bold text-mute">{bikePeriod(b).ages}</span>
-                  </p>
+                  <p className="font-display pt-0.5 text-lg font-[800] leading-tight md:pr-6">{bikePeriod(b)}</p>
                   <article className="ticket grid overflow-hidden md:ml-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
                     <div className="aspect-[4/3] border-b-2 border-ink md:border-b-0 md:border-r-2">
                       {b.photo ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={asset(b.photo)} alt={`${b.maker} ${b.model}`} loading="lazy" className="h-full w-full object-cover" />
+                        <img src={asset(b.photo)} alt={`${b.maker} ${b.model}`} loading="lazy" className="h-full w-full object-cover" style={b.photoPosition ? { objectPosition: b.photoPosition } : undefined} />
                       ) : (
                         <PhotoPlaceholder />
                       )}
@@ -84,13 +81,14 @@ export default function BikesPage() {
                           <span className="font-display">{b.cc}</span> cc
                         </p>
                       ) : null}
-                      <p className="mt-3 text-[15px]">{b.memo}</p>
+                      {b.memo ? <p className="mt-3 text-[15px]">{b.memo}</p> : null}
                     </div>
                   </article>
                 </li>
               ))}
             </ol>
           )}
+          {bikes.length > 0 ? <p className="mb-8 text-mute">{bikesNote}</p> : null}
 
           <a
             href={profile.instagram}

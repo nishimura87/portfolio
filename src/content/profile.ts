@@ -239,35 +239,46 @@ export const career = [
 
 
 // バイク歴。古い順に並べる。写真は public/bikes/ に置き、photo に "/bikes/ファイル名.jpg" を書く
-// 年齢で書けば、年は生まれ年から計算して表示する（誕生日の前後で1年ずれることがある）
+// 年齢で書けば、年は生まれ年から計算して表示する（誕生日の前後で1年ずれることがある）。年齢は表示しない
 // sample: true の行は見本。開発中（npm run dev）だけ表示され、公開するビルドには出ない
 export const birthYear = 1995; // 2026年12月時点で31歳
 
 export type Bike = {
-  ageFrom: number; // 乗り始めた年齢
+  ageFrom?: number; // 乗り始めた年齢（年の計算だけに使い、表示はしない）
   ageTo?: number; // 手放した年齢。いま乗っているなら書かない
   maker: string;
   model: string;
   cc?: number;
   current?: boolean; // いま乗っている
   photo?: string;
-  memo: string;
+  photoPosition?: string; // 写真の見せる位置（縦長の写真で下を見せたいときなど。例: "center 75%"）
+  memo?: string; // ひと言（なくてもよい）
   sample?: boolean;
 };
 
 export const bikes: Bike[] = [
-  { ageFrom: 19, ageTo: 23, maker: "見本メーカー", model: "見本の車種A", cc: 250, memo: "ここに、そのバイクとの思い出や、いじったところを2〜3行で書きます。", sample: true },
-  { ageFrom: 23, ageTo: 27, maker: "見本メーカー", model: "見本の車種B", cc: 400, memo: "ツーリングで行った場所、キャンプの話、自分で整備したところなど。", sample: true },
-  { ageFrom: 27, maker: "見本メーカー", model: "見本の車種C", cc: 900, current: true, memo: "いま乗っているバイク。写真があると一番伝わります。", sample: true },
+  { ageFrom: 17, ageTo: 19, maker: "ホンダ", model: "CD50", cc: 50, photo: "/bikes/cd50.jpg", memo: "初めて乗ったバイク。ボアアップしてもらい、この車両でバイクのことを覚えました。" },
+  { ageFrom: 17, ageTo: 19, maker: "ヤマハ", model: "SR400", cc: 400, photo: "/bikes/sr400.jpg", memo: "写真ではもう原型がありませんが、うちに来たときは、ノーマルのような、ノーマルでないような状態でした。エンジンを手で一生懸命磨いたのを覚えています。この車両で、いろいろなカスタムを楽しみました。" },
+  { ageFrom: 17, ageTo: 19, maker: "ホンダ", model: "モンキー", cc: 50, photo: "/bikes/monkey50.jpg", memo: "近場の移動用に。この車両もいろいろいじって、カスタムを覚えました。" },
+  { ageFrom: 20, ageTo: 20, maker: "ヤマハ", model: "サンダーエース（YZF1000R）", cc: 1000, photo: "/bikes/thunderace.jpg", memo: "ずっと調子が悪かった記憶があります（笑）。特に低速がダメで、キャブを何度も調整しましたが、結局原因が分からないまま手放しました。それでもスロットルワークでなんとか走れたので、写真はそのまま角島まで行ったときのものです。" },
+  { ageFrom: 21, ageTo: 21, maker: "ホンダ", model: "スティード400", cc: 400, photo: "/bikes/steed400.jpg", memo: "初めて乗ったアメリカン。トリプルツリーとロングフォークの運転は、慣れるまで時間がかかりました。コフィンタンクは、かなりこだわって塗装しました。学生時代に、この車両で友人と九州を一周した、思い出深い一台です。" },
+  { ageFrom: 22, ageTo: 22, maker: "ホンダ", model: "CBR954RR", cc: 954, photo: "/bikes/cbr954rr.jpg", memo: "あの4気筒と大排気量の爆発的なパワーに、もう一度乗りたくて買った一台。下手くそはやっぱり転ぶもので、大けがをしたのも今では良い思い出です。その後に塗装して、写真の仕上がりになりました。今見ても、けっこういけてると思います。" },
+  { ageFrom: 23, ageTo: 25, maker: "ヤマハ", model: "SR500", cc: 500, photo: "/bikes/sr500.jpg", memo: "関東に住んでいたころ、帰省したときの楽しみに乗っていました。SRは何度でも欲しくなるバイク。もう一度乗りたい…。" },
+  { ageFrom: 29, ageTo: 30, maker: "ホンダ", model: "レブル250", cc: 250, photo: "/bikes/rebel250.jpg", memo: "地元に帰ってから、久しぶりに乗ったバイク。ほぼ純正の状態で届き、その日のうちにバラバラにして、日に日に写真の姿になっていきました。250ccのチョッパーって、なんだかちょうどいいんです。" },
+  { ageFrom: 30, ageTo: 31, maker: "トライアンフ", model: "ボンネビル T100", cc: 790, photo: "/bikes/t100.jpg", photoPosition: "center 75%", memo: "厳密には私のバイクではないのですが、よくツーリングに出かけました。だいぶ大人な車両です。パワーもあるし、なんといってもシートが疲れない。ロングツーリングも楽しめて、いろいろな所に行きました。" },
 ];
 
-// 年齢から「2014 – 2018」「19〜23歳」の表示を作る
+// 年齢から「2012 – 2014」の表示を作る（年齢そのものはサイトに出さない）。年齢がなければ空
 export function bikePeriod(b: Bike) {
+  if (b.ageFrom === undefined) return "";
   const from = birthYear + b.ageFrom;
+  if (b.ageTo === b.ageFrom) return String(from);
   const to = b.ageTo === undefined ? "" : String(birthYear + b.ageTo);
-  const ages = b.ageTo === undefined ? `${b.ageFrom}歳〜` : `${b.ageFrom}〜${b.ageTo}歳`;
-  return { years: `${from} – ${to}`.trim(), ages };
+  return `${from} – ${to}`.trim();
 }
+
+// バイク歴の最後に添える一文
+export const bikesNote = "ほかにも何台か乗ってきましたが、写真が残っていないので割愛しています。";
 
 // 公開するバイク歴（開発中は見本も含める）
 export function visibleBikes() {
