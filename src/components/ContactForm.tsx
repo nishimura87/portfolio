@@ -57,7 +57,7 @@ export function ContactForm() {
       </label>
       {/* ボット対策。人には見えず、チェックされていたら Web3Forms が破棄する */}
       <input type="checkbox" name="botcheck" tabIndex={-1} aria-hidden className="hidden" />
-      <p className="text-xs opacity-70">入力内容は、送信サービス Web3Forms を経由して届きます。返信以外の目的には使いません。</p>
+      <p className="text-xs opacity-70">入力内容は、外部サービスを経由して届きます。返信以外の目的には使いません。</p>
       <div>
         <button
           type="submit"
