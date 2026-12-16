@@ -5,10 +5,10 @@ export type Status = "稼働中" | "開発中" | "試作" | "運用中" | "停�
 
 export const profile = {
   nameEn: "Kenya Nishimura",
-  role: "整備士 × Webエンジニア",
+  role: "整備士 × システムエンジニア",
   tagline: "整備する手で、コードも書く。",
   intro:
-    "バイク屋の整備と車体・部品のネット販売、そしてWebアプリの設計から運用まで。どちらも本業として担当しています。店の現場で見つけた課題を自分でシステムにして、また店で使う。その行き来が、いちばんの強みです。",
+    "バイク屋の整備と車体・部品のネット販売、そして業務アプリ・Webシステムの設計から運用まで。どちらも本業として担当しています。店の現場で見つけた課題を自分でシステムにして、また店で使う。その行き来が、いちばんの強みです。",
   now: ["バイクの整備・車体の仕入れと販売", "販売管理システム stokora の運用", "整備記録アプリ Motocord の開発"],
   github: "https://github.com/nishimura87",
   instagram: "https://www.instagram.com/want2moto/", // バイクの投稿
@@ -18,10 +18,10 @@ export const profile = {
 
 // ヒーローの「諸元表」。バイクのカタログの仕様表になぞらえた自己紹介
 export const specSheet: [string, string][] = [
-  ["型式", "整備士、Webエンジニア（フルスタック）"],
+  ["型式", "整備士、システムエンジニア（Web・業務アプリ）"],
   ["製造", "1995年・山口県"],
   ["主な装備", "Next.js / TypeScript / Laravel / Swift"],
-  ["稼働場所", "バイク屋（整備・販売）＋ Web開発"],
+  ["稼働場所", "バイク屋（整備・販売）＋ システム開発"],
   ["前歴", "設備の電気設計（自動車業界）"],
   ["資格", "整備士（2026年取得）"],
   ["趣味", "バイク、キャンプ、ゲーム、バンド、飲み会"],
@@ -200,7 +200,7 @@ export const skills: { area: string; items: { name: string; where: string }[] }[
 // ヒーロー直下の「二つの仕事場」。どちらも本業として並べる
 export const dualWork = {
   label: "Two Workplaces",
-  title: "整備士と、Webエンジニア。どちらも本業です",
+  title: "整備士と、システムエンジニア。どちらも本業です",
   sides: [
     {
       tag: "GARAGE",
@@ -210,7 +210,7 @@ export const dualWork = {
     },
     {
       tag: "CODE",
-      name: "Web開発",
+      name: "システム開発",
       body: "要件定義から設計、実装、サーバー運用まで、一人で通して担当しています。作るのは、店と自分が使うものが中心です。",
       items: ["販売管理 stokora", "整備記録アプリ Motocord", "店のWebサイト"],
     },
@@ -259,7 +259,7 @@ export const career = [
   { title: "スクール", body: "COACHTECHでWeb開発を基礎から学び、エンジニアに転身" },
   { title: "フリーランス", body: "Webサイト・Webアプリの制作" },
   { title: "自社開発企業", body: "運用・保守・設計・実装・ディレクションを担当" },
-  { title: "いま", body: "実家のバイク屋の整備士と、Webエンジニアの二刀流。2026年に整備士の資格を取得" },
+  { title: "いま", body: "実家のバイク屋の整備士と、システムエンジニアの二刀流。2026年に整備士の資格を取得" },
 ];
 
 
