@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import { BikeArt } from "@/components/BikeArt";
@@ -5,7 +6,7 @@ import { InstagramIcon } from "@/components/SocialIcons";
 import { SectionHeading } from "@/components/SectionHeading";
 import { StepLine } from "@/components/StepLine";
 import { WorkOrderCard } from "@/components/WorkOrderCard";
-import { career, garage, person, pet, profile, skills, specSheet, strengths, visibleBikes, works } from "@/content/profile";
+import { career, dualWork, garage, person, pet, profile, skills, specSheet, strengths, visibleBikes, works } from "@/content/profile";
 import { asset } from "@/lib/asset";
 
 export default function Home() {
@@ -57,6 +58,37 @@ export default function Home() {
           </ul>
         </div>
       </div>
+
+      {/* 二つの仕事場 */}
+      <section className="band pb-0">
+        <div className="wrap">
+          <SectionHeading label={dualWork.label} title={dualWork.title} />
+          <div className="grid items-stretch gap-5 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+            {dualWork.sides.map((side, i) => (
+              <Fragment key={side.tag}>
+                {i === 1 ? (
+                  <span aria-hidden className="font-display grid place-items-center text-4xl font-[800] text-orange-ink">
+                    ×
+                  </span>
+                ) : null}
+                <div className="rounded-md border-2 border-ink p-5">
+                  <p className="font-display text-xs font-[800] text-orange-ink">{side.tag}</p>
+                  <h3 className="mt-1 text-2xl font-black">{side.name}</h3>
+                  <p className="mt-2 text-mute">{side.body}</p>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {side.items.map((it) => (
+                      <li key={it} className="rounded-full border border-line px-3 py-1 text-sm font-bold">
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Fragment>
+            ))}
+          </div>
+          <p className="mt-6 text-lg font-black">{dualWork.bridge}</p>
+        </div>
+      </section>
 
       {/* 強み */}
       <section className="band">
