@@ -12,7 +12,8 @@ export const profile = {
   now: ["販売管理システム stokora", "整備記録アプリ Motocord", "バイクの車体・部品のネット販売"],
   github: "https://github.com/nishimura87",
   instagram: "https://www.instagram.com/want2moto/", // バイクの投稿
-  email: "nishimura.k87@gmail.com",
+  // お問い合わせフォームの送信キー（https://web3forms.com で発行。公開されてよいキー）。空のあいだは「準備中」と表示
+  web3formsKey: "7dedf0d7-9210-4c6b-b118-482ac9093f43",
 };
 
 // ヒーローの「諸元表」。バイクのカタログの仕様表になぞらえた自己紹介
@@ -135,18 +136,19 @@ export const works: Work[] = [
     slug: "motopaddock",
     name: "motopaddock",
     kind: "バイク屋のWebサイト",
-    status: "停止中",
-    symptom: "お店の情報と営業日を、お客さんに正しく届けたい",
+    status: "稼働中",
+    symptom: "ネット販売が中心になったお店のことを、お客さんに正しく届けたい",
     summary:
-      "バイク屋のWebサイトを、デザインからデプロイまで担当しました。営業日カレンダーと地図を表示し、お問い合わせは指定のアドレスへメールで届きます。管理画面からお問い合わせの確認とお知らせの更新ができます。店頭での営業を休止したため、現在サイトは停止しています。",
-    stack: ["Laravel", "PHP", "JavaScript", "Google Maps API", "Google Calendar API", "さくらのレンタルサーバ"],
+      "有限会社モトパドックのホームページを、デザインから公開まで担当しました。販売先のメルカリShopsへの案内、ご購入の流れ、よくある質問、会社概要をまとめた、ゲーム画面風のサイトです。サーバー側の処理を持たない静的サイトにして、Cloudflare Workers の無料プランで公開しています。",
+    stack: ["Astro", "Cloudflare Workers"],
     role: "デザイン・実装・デプロイ・運用（一人で担当）",
     image: "/works/motopaddock-home.jpg",
+    link: { label: "サイトを見る", href: "https://motopaddock.jp/" },
     features: [
-      "Google カレンダーと連携した営業日の表示",
-      "Google マップでの所在地表示",
-      "お問い合わせフォームとメール通知",
-      "お知らせの作成・編集・削除ができる管理画面",
+      "メルカリShopsの出品一覧への案内",
+      "ご購入の流れ、よくある質問、会社概要の掲載",
+      "お問い合わせは Instagram のDM、商品の質問はメルカリShopsへ案内",
+      "文言や販売先を1つのファイルで更新できる構成",
       "スマートフォン対応",
     ],
   },
@@ -159,13 +161,14 @@ export const skills: { area: string; items: { name: string; where: string }[] }[
       { name: "Next.js / React / TypeScript", where: "stokora、Tank Designer、このサイト" },
       { name: "Vue / Nuxt", where: "実務、firebasepj" },
       { name: "Tailwind CSS", where: "stokora、Tank Designer、このサイト" },
+      { name: "Astro", where: "motopaddock" },
       { name: "Three.js（React Three Fiber）", where: "Tank Designer" },
     ],
   },
   {
     area: "バックエンド・データベース",
     items: [
-      { name: "Laravel / PHP", where: "実務、motopaddock、Marke" },
+      { name: "Laravel / PHP", where: "実務、Marke" },
       { name: "Supabase / PostgreSQL", where: "stokora（行レベルセキュリティ、二段階認証）" },
       { name: "MySQL", where: "実務、Marke" },
       { name: "Firebase", where: "firebasepj" },
@@ -180,6 +183,7 @@ export const skills: { area: string; items: { name: string; where: string }[] }[
     items: [
       { name: "VPS / Caddy / systemd", where: "stokora の本番環境" },
       { name: "GitHub Actions", where: "stokora の自動デプロイ、このサイト" },
+      { name: "Cloudflare Workers", where: "motopaddock" },
       { name: "AWS / Docker / Fly.io", where: "Marke、TimeSense" },
     ],
   },
@@ -196,10 +200,10 @@ export const skills: { area: string; items: { name: string; where: string }[] }[
 export const garage = {
   title: "もう一つの仕事場は、バイク屋です",
   body: [
-    "家族で営むバイク屋で働いています。いまはバイクの車体・部品のネット販売が中心です。板金・塗装も手がけていて、なかでもカスタム塗装にはこだわっています。塗装の仕上がりを3Dで試せる Tank Designer も作りました。",
+    "家族で営むバイク屋で働いています。いまはバイクの車体・部品のネット販売が中心で、中国運輸局長の認証工場として整備もしています。タンクの塗装の仕上がりを3Dで試せる Tank Designer も作りました。",
     "バイクを整備する手と、コードを書く手は同じです。現場で「これが見たい」と思ったことが、そのまま次に作るものになります。",
   ],
-  jobs: ["整備・点検", "板金・塗装", "車体の仕入れと解体", "車体・部品の出品とネット販売", "在庫と売上の管理", "店のシステムづくり"],
+  jobs: ["整備・点検", "車体の仕入れと解体", "車体・部品の出品とネット販売", "在庫と売上の管理", "店のシステムづくり"],
 };
 
 export const person = [

@@ -1,4 +1,5 @@
 import { profile } from "@/content/profile";
+import { ContactForm } from "./ContactForm";
 import { SocialLinks } from "./SocialIcons";
 
 export function SiteFooter() {
@@ -12,15 +13,10 @@ export function SiteFooter() {
           お仕事のご相談、お気軽にどうぞ
         </h2>
         <p className="mt-3 max-w-[40em] opacity-80">
-          Webアプリやサイトの制作、既存システムの改修、現場の業務の仕組み化など。まずはメールでご連絡ください。
+          Webアプリやサイトの制作、既存システムの改修、現場の業務の仕組み化など。お気軽にご連絡ください。
         </p>
+        <ContactForm />
         <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href={`mailto:${profile.email}`}
-            className="inline-flex min-h-12 items-center rounded-md bg-orange px-5 font-bold text-[#16181b] hover:brightness-110"
-          >
-            {profile.email}
-          </a>
           <SocialLinks
             itemClassName="inline-grid size-12 place-items-center rounded-md border border-paper/40 hover:border-paper hover:bg-paper hover:text-ink"
             iconClassName="size-6"
