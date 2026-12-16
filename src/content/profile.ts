@@ -20,7 +20,7 @@ export const profile = {
 export const specSheet: [string, string][] = [
   ["型式", "整備士、システムエンジニア"],
   ["製造", "1995年・山口県"],
-  ["主な装備", "Next.js / TypeScript / Laravel / Swift"],
+  ["主な装備", "Laravel / PHP / Next.js / TypeScript / Swift"],
   ["稼働場所", "バイク屋（整備・販売）＋ システム開発"],
   ["前歴", "設備の電気設計（自動車業界）"],
   ["資格", "整備士（2026年取得）"],
@@ -42,7 +42,7 @@ export const strengths = [
   },
   {
     title: "Webから iOS、3D、インフラまで",
-    body: "Laravel と Next.js でWebを、Swift でiPhoneアプリを、Three.js で3Dを。必要になった技術はその都度身につけてきました。",
+    body: "Laravel と PHP で業務アプリを、Next.js でWebを、Swift でiPhoneアプリを、Three.js で3Dを。必要になった技術はその都度身につけてきました。",
   },
 ];
 
@@ -156,6 +156,15 @@ export const works: Work[] = [
 
 export const skills: { area: string; items: { name: string; where: string }[] }[] = [
   {
+    area: "バックエンド・データベース",
+    items: [
+      { name: "Laravel / PHP", where: "実務（業務アプリ）、Marke" },
+      { name: "Supabase / PostgreSQL", where: "stokora（行レベルセキュリティ、二段階認証）" },
+      { name: "MySQL", where: "実務、Marke" },
+      { name: "Firebase", where: "firebasepj" },
+    ],
+  },
+  {
     area: "フロントエンド",
     items: [
       { name: "Next.js / React / TypeScript", where: "stokora、Tank Designer、このサイト" },
@@ -163,15 +172,6 @@ export const skills: { area: string; items: { name: string; where: string }[] }[
       { name: "Tailwind CSS", where: "stokora、Tank Designer、このサイト" },
       { name: "Astro", where: "motopaddock" },
       { name: "Three.js（React Three Fiber）", where: "Tank Designer" },
-    ],
-  },
-  {
-    area: "バックエンド・データベース",
-    items: [
-      { name: "Laravel / PHP", where: "実務、Marke" },
-      { name: "Supabase / PostgreSQL", where: "stokora（行レベルセキュリティ、二段階認証）" },
-      { name: "MySQL", where: "実務、Marke" },
-      { name: "Firebase", where: "firebasepj" },
     ],
   },
   {

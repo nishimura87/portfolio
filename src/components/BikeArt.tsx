@@ -64,7 +64,7 @@ export function BikeArt() {
         <line x1={500} x2={500} y1={22} y2={38} />
       </g>
       <text x={315} y={22} textAnchor="middle" fontSize={14} fontWeight={700} fill="var(--steel)" fontFamily="var(--font-archivo)">
-        Next.js × Laravel × Swift
+        Laravel × Next.js × Swift
       </text>
     </svg>
   );
